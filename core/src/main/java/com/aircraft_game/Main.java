@@ -1,15 +1,19 @@
 package com.aircraft_game;
 
+import com.aircraft_game.utils.Assets;
 import com.aircraft_game.screens.GameScreen;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 public class Main extends Game {
     public SpriteBatch batch;
+    public Assets assets;
 
     @Override
     public void create() {
          batch = new SpriteBatch();
+         assets =new Assets();
+         assets.load();
         setScreen(new GameScreen(this));
        
     }
@@ -25,5 +29,6 @@ public class Main extends Game {
             getScreen().dispose();
         }
         batch.dispose();
+        assets.dispose();
     }
 }
