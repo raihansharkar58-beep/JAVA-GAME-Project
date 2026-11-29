@@ -1,5 +1,6 @@
 package com.aircraft_game;
 
+import com.aircraft_game.screens.GameScreen;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
@@ -8,7 +9,9 @@ public class Main extends Game {
 
     @Override
     public void create() {
-        batch = new SpriteBatch();
+         batch = new SpriteBatch();
+        setScreen(new GameScreen(this));
+       
     }
 
     @Override
