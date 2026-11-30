@@ -1,6 +1,7 @@
 package com.aircraft_game.screens;
 
 import com.aircraft_game.Main;
+import com.aircraft_game.entities.Bullet;
 import com.aircraft_game.entities.Player;
 import com.aircraft_game.utils.Constants;
 import com.badlogic.gdx.Gdx;
@@ -11,12 +12,14 @@ public class GameScreen implements Screen {
 
     private Main game;
     private Player player;
+    private Bullet bullet;
 
     public GameScreen(Main game) {
         this.game = game;
         float startX = (Constants.SCREEN_WIDTH - Constants.PLAYER_WIDTH) / 2f;
         float startY = 40f;
         this.player = new Player(game.assets.playerTexture, startX, startY,Constants.PLAYER_WIDTH,Constants.PLAYER_HEIGHT);
+        this.bullet =new Bullet(game.assets.bulletTexture,startX+Constants.PLAYER_WIDTH/2f, startY+Constants.PLAYER_HEIGHT+20 ,Constants.PLAYER_BULLET_WIDTH,Constants.PLAYER_BULLET_HEIGHT);
     }
 
     @Override
@@ -28,6 +31,7 @@ public class GameScreen implements Screen {
         game.batch.begin();
 
         player.render(game.batch);
+        bullet.render(game.batch);
 
         game.batch.end();
     }
