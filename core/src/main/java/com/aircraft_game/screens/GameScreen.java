@@ -24,7 +24,7 @@ public class GameScreen implements Screen {
         float startY = 40f;
         this.player = new Player(game.assets.playerTexture,game.assets.bulletTexture, startX, startY,Constants.PLAYER_WIDTH,Constants.PLAYER_HEIGHT);
         this.bullets = new Array<Bullet>();
-        this.enemy =new Enemy(game.assets.enemyTexture,startX,Constants.SCREEN_HEIGHT-Constants.ENEMY_HEIGHT,Constants.ENEMY_WIDTH,Constants.ENEMY_HEIGHT);
+        this.enemy =new Enemy(game.assets.enemyTexture,startX,Constants.SCREEN_HEIGHT-Constants.ENEMY_HEIGHT,Constants.ENEMY_WIDTH,Constants.ENEMY_HEIGHT,200);
         
     }
 
@@ -64,6 +64,8 @@ public class GameScreen implements Screen {
                 bullets.removeIndex(i);
             }
         }
+
+        enemy.update(delta);
     }
 
     @Override
