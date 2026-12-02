@@ -9,6 +9,7 @@ import com.aircraft_game.utils.Constants;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
 public class GameScreen implements Screen {
@@ -16,7 +17,7 @@ public class GameScreen implements Screen {
     private Main game;
     private Player player;
     private Array<Bullet> bullets;
-    private Enemy enemy;
+    private Array<Enemy> enemies;
 
     public GameScreen(Main game) {
         this.game = game;
@@ -24,7 +25,7 @@ public class GameScreen implements Screen {
         float startY = 40f;
         this.player = new Player(game.assets.playerTexture,game.assets.bulletTexture, startX, startY,Constants.PLAYER_WIDTH,Constants.PLAYER_HEIGHT);
         this.bullets = new Array<Bullet>();
-        this.enemy =new Enemy(game.assets.enemyTexture,startX,Constants.SCREEN_HEIGHT-Constants.ENEMY_HEIGHT,Constants.ENEMY_WIDTH,Constants.ENEMY_HEIGHT,200);
+        this.enemies =new Array<Enemy>();
         
     }
 
@@ -43,7 +44,9 @@ public class GameScreen implements Screen {
             bullet.render(game.batch);
         }
 
-        enemy.render(game.batch);
+        for(Enemy enemy: enemies){
+            enemy.render(game.batch);
+        }
 
         game.batch.end();
     }
@@ -65,7 +68,28 @@ public class GameScreen implements Screen {
             }
         }
 
-        enemy.update(delta);
+        Constants.ENEMY_SPAWN_TIMER+=delta;
+        if(Constants.ENEMY_SPAWN_TIMER >= Constants.SPAWN_INTERVAL){
+            spawnEnemy();
+            Constants.ENEMY_SPAWN_TIMER=0f;
+        }
+
+        for(int i = enemies.size-1; i>=0 ;i--){
+            Enemy enemy= enemies.get(i);
+            enemy.update(delta);
+
+            if(enemy.getY()+Constants.ENEMY_HEIGHT < 0){
+                enemies.removeIndex(i);
+            }
+        }
+    }
+
+    public void spawnEnemy(){
+        float randX=MathUtils.random(0, Constants.SCREEN_WIDTH-Constants.ENEMY_WIDTH);
+        float randY=Constants.SCREEN_HEIGHT;
+
+        Enemy enemy= new Enemy(game.assets.enemyTexture, randX, randY, Constants.ENEMY_WIDTH, Constants.ENEMY_HEIGHT,Constants.ENEMY_SPEED);
+        enemies.add(enemy);
     }
 
     @Override
