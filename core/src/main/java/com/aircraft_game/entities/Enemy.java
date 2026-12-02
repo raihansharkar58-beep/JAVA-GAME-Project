@@ -1,7 +1,6 @@
 package com.aircraft_game.entities;
 
 import com.badlogic.gdx.graphics.Texture;
-import com.aircraft_game.utils.Constants;
 
 public class Enemy extends GameObject {
     private float speed;
@@ -13,10 +12,6 @@ public class Enemy extends GameObject {
     @Override 
     public void update(float delta){
         y-= speed*delta;
-
-        if(y < -Constants.ENEMY_HEIGHT){
-            y= Constants.SCREEN_HEIGHT - Constants.ENEMY_HEIGHT;
-        }
         updateBounds();
     }
 }
