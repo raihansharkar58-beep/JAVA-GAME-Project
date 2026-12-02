@@ -17,7 +17,9 @@ public class GameScreen implements Screen {
     private Main game;
     private Player player;
     private Array<Bullet> bullets;
+    public static float shootTimer = 0f;
     private Array<Enemy> enemies;
+    public static float enemySpawnTimer=0f;
 
     public GameScreen(Main game) {
         this.game = game;
@@ -53,10 +55,10 @@ public class GameScreen implements Screen {
 
     public void update(float delta) {
 
-        Constants.SHOOT_TIMER += delta;
-        if (Constants.SHOOT_TIMER >= Constants.SHOOT_INTERVAL) {
+        shootTimer += delta;
+        if (shootTimer >= Constants.SHOOT_INTERVAL) {
             player.shoot(bullets);
-            Constants.SHOOT_TIMER = 0f;
+            shootTimer = 0f;
         }
 
         for (int i = bullets.size - 1; i >= 0; i--) {
@@ -68,10 +70,10 @@ public class GameScreen implements Screen {
             }
         }
 
-        Constants.ENEMY_SPAWN_TIMER+=delta;
-        if(Constants.ENEMY_SPAWN_TIMER >= Constants.SPAWN_INTERVAL){
+        enemySpawnTimer+=delta;
+        if(enemySpawnTimer >= Constants.SPAWN_INTERVAL){
             spawnEnemy();
-            Constants.ENEMY_SPAWN_TIMER=0f;
+            enemySpawnTimer -= Constants.SPAWN_INTERVAL;
         }
 
         for(int i = enemies.size-1; i>=0 ;i--){
@@ -85,7 +87,7 @@ public class GameScreen implements Screen {
     }
 
     public void spawnEnemy(){
-        float randX=MathUtils.random(0, Constants.SCREEN_WIDTH-Constants.ENEMY_WIDTH);
+        float randX=MathUtils.random(0,Constants.SCREEN_WIDTH-Constants.ENEMY_WIDTH);
         float randY=Constants.SCREEN_HEIGHT;
 
         Enemy enemy= new Enemy(game.assets.enemyTexture, randX, randY, Constants.ENEMY_WIDTH, Constants.ENEMY_HEIGHT,Constants.ENEMY_SPEED);

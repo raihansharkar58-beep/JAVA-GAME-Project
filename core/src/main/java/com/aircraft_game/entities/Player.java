@@ -32,7 +32,7 @@ public class Player extends GameObject {
 
         if(y<0) y=0f;
         if(y+height>Constants.SCREEN_HEIGHT) y=Constants.SCREEN_HEIGHT-height;
-
+        
         updateBounds();
     }
 
