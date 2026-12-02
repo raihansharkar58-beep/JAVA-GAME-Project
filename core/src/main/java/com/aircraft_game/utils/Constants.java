@@ -16,4 +16,9 @@ public class Constants {
 
     public static final float ENEMY_WIDTH = 60f;
     public static final float ENEMY_HEIGHT = 70f;
+
+    public static final float ENEMY_SPEED = 140f;
+
+    public static float ENEMY_SPAWN_TIMER=0f;
+    public static final float SPAWN_INTERVAL = 10f;
 }
