@@ -11,8 +11,12 @@ import com.aircraft_game.utils.Constants;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
+
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
+
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 
 public class GameScreen implements Screen {
 
@@ -23,6 +27,11 @@ public class GameScreen implements Screen {
     private Array<Enemy> enemies;
     private Array<Explosion> explosions;
     public static float enemySpawnTimer=0f;
+    
+    private final BitmapFont gameOverFont;
+    private final GlyphLayout gameOverLayout;
+    private boolean gameOver;
+    
 
     public GameScreen(Main game) {
         this.game = game;
@@ -32,6 +41,8 @@ public class GameScreen implements Screen {
         this.bullets = new Array<Bullet>();
         this.enemies =new Array<Enemy>();
         this.explosions = new Array<Explosion>();
+        this.gameOverFont = new BitmapFont();
+        this.gameOverLayout = new GlyphLayout();
         
     }
 
@@ -57,10 +68,25 @@ public class GameScreen implements Screen {
             explosion.render(game.batch);
         }
 
+        if (gameOver) {
+            gameOverLayout.setText(gameOverFont, "GAME OVER");
+            gameOverFont.draw(
+                game.batch,
+                gameOverLayout,
+                (Constants.SCREEN_WIDTH - gameOverLayout.width) / 2f,
+                (Constants.SCREEN_HEIGHT + gameOverLayout.height) / 2f
+            );
+        }
+
         game.batch.end();
     }
 
     public void update(float delta) {
+        if (gameOver) {
+            updateExplosions(delta);
+            return;
+        }
+
         player.update(delta);
 
         shootTimer += delta;
@@ -105,6 +131,18 @@ public class GameScreen implements Screen {
                     bullets.removeIndex(j);
                     break;
                 }
+            }
+        }
+
+        for (int i = enemies.size - 1; i >= 0; i--) {
+            Enemy enemy = enemies.get(i);
+
+            if (enemy.getBounds().overlaps(player.getBounds())) {
+                createExplosion(player);
+                player.setActive(false);
+                enemies.removeIndex(i);
+                gameOver = true;
+                break;
             }
         }
 
@@ -163,5 +201,6 @@ public class GameScreen implements Screen {
 
     @Override
     public void dispose() {
+        gameOverFont.dispose();
     }
 }
