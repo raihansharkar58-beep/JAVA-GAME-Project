@@ -18,4 +18,9 @@ public class Constants {
     public static final float ENEMY_SPEED = 140f;
 
     public static final float SPAWN_INTERVAL = 1.5f;
+
+    public static final float EXPLOSION_DURATION = 0.35f;
+
+    public static final float EXPLOSION_WIDTH = 80f;
+    public static final float EXPLOSION_HEIGHT = 80f;
 }
