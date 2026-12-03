@@ -100,10 +100,12 @@ public class GameScreen implements Screen {
                 Bullet bullet = bullets.get(j);
 
                 if (bullet.getBounds().overlaps(enemy.getBounds())) {
-                    createExplosion(enemy);
-                    enemies.removeIndex(i);
-                    bullets.removeIndex(j);
-                    break;
+                    if(enemy.getY() < Constants.SCREEN_HEIGHT-Constants.EXPLOSION_HEIGHT/2.5f){
+                        createExplosion(enemy);
+                        enemies.removeIndex(i);
+                        bullets.removeIndex(j);
+                        break;
+                        }
                 }
             }
         }
