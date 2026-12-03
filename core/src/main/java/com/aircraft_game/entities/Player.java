@@ -8,12 +8,14 @@ import com.badlogic.gdx.Input;
 
 public class Player extends GameObject {
     public Texture bulletTexture;
+    private int health=100;
 
     private float speed;
-    public Player(Texture texture,Texture bulletTexture, float x, float y, float width, float height) {
+    public Player(Texture texture,Texture bulletTexture, float x, float y, float width, float height, int health) {
         super(texture, x, y, width, height);
         this.speed=Constants.PLAYER_SPEED;
         this.bulletTexture=bulletTexture;
+        this.health=health;
     }
 
     @Override
@@ -32,7 +34,7 @@ public class Player extends GameObject {
 
         if(y<0) y=0f;
         if(y+height>Constants.SCREEN_HEIGHT) y=Constants.SCREEN_HEIGHT-height;
-        
+
         updateBounds();
     }
 
@@ -43,6 +45,12 @@ public class Player extends GameObject {
         Bullet bullet=new Bullet(bulletTexture, bulletX, bulletY, 10f, 20f, 500f);
         bullets.add(bullet);
 
+    }
+    public void setHealth(int health){
+        this.health= health;
+    }
+    public int getHealth(){
+        return health;
     }
 
 }

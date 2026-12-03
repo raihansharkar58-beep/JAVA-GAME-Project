@@ -8,6 +8,7 @@ import com.aircraft_game.entities.Enemy;
 import com.aircraft_game.entities.Explosion;
 import com.aircraft_game.entities.GameObject;
 import com.aircraft_game.utils.Constants;
+import com.aircraft_game.utils.HUD;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
@@ -23,10 +24,12 @@ public class GameScreen implements Screen {
     private Main game;
     private Player player;
     private Array<Bullet> bullets;
-    public static float shootTimer = 0f;
+    private float shootTimer;
     private Array<Enemy> enemies;
+    private float enemySpawnTimer;
     private Array<Explosion> explosions;
-    public static float enemySpawnTimer=0f;
+    private int score;
+    private HUD hud;
     
     private final BitmapFont gameOverFont;
     private final GlyphLayout gameOverLayout;
@@ -37,10 +40,13 @@ public class GameScreen implements Screen {
         this.game = game;
         float startX = (Constants.SCREEN_WIDTH - Constants.PLAYER_WIDTH) / 2f;
         float startY = 40f;
-        this.player = new Player(game.assets.playerTexture,game.assets.bulletTexture, startX, startY,Constants.PLAYER_WIDTH,Constants.PLAYER_HEIGHT);
+        this.player = new Player(game.assets.playerTexture,game.assets.bulletTexture, startX, startY,Constants.PLAYER_WIDTH,Constants.PLAYER_HEIGHT,100);
         this.bullets = new Array<Bullet>();
+        this.shootTimer= 0f;
         this.enemies =new Array<Enemy>();
+        this.enemySpawnTimer=0f;
         this.explosions = new Array<Explosion>();
+        this.hud = new HUD(game.assets.font);
         this.gameOverFont = new BitmapFont();
         this.gameOverLayout = new GlyphLayout();
         
@@ -68,6 +74,7 @@ public class GameScreen implements Screen {
             explosion.render(game.batch);
         }
 
+        hud.render(game.batch, score, player.getHealth());
         if (gameOver) {
             gameOverLayout.setText(gameOverFont, "GAME OVER");
             gameOverFont.draw(
@@ -116,6 +123,10 @@ public class GameScreen implements Screen {
 
             if(enemy.getY()+Constants.ENEMY_HEIGHT < 0){
                 enemies.removeIndex(i);
+                player.setHealth(player.getHealth()-Constants.HEALTH_DEDUCTION_PERCENTAGE);
+                if(player.getHealth()== 0){    
+                    //GAme over screen call korbo ekahne
+                }
             }
         }
 
@@ -126,10 +137,13 @@ public class GameScreen implements Screen {
                 Bullet bullet = bullets.get(j);
 
                 if (bullet.getBounds().overlaps(enemy.getBounds())) {
-                    createExplosion(enemy);
-                    enemies.removeIndex(i);
-                    bullets.removeIndex(j);
-                    break;
+                    if(enemy.getY() < Constants.SCREEN_HEIGHT-Constants.EXPLOSION_HEIGHT/2.5f){
+                        createExplosion(enemy);
+                        score+=Constants.POINT_PER_ENEMY;
+                        enemies.removeIndex(i);
+                        bullets.removeIndex(j);
+                        break;
+                    }
                 }
             }
         }
@@ -147,6 +161,8 @@ public class GameScreen implements Screen {
         }
 
         updateExplosions(delta);
+
+
     }
 
     private void createExplosion(GameObject target) {

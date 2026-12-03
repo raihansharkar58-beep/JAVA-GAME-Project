@@ -6,15 +6,15 @@ public class Constants {
 
     public static final float PLAYER_WIDTH = 70f;
     public static final float PLAYER_HEIGHT = 70f;
-    public static final float PLAYER_SPEED=320f;
+    public static final float PLAYER_SPEED=350f;
 
     public static final float PLAYER_BULLET_WIDTH = 22f;
     public static final float PLAYER_BULLET_HEIGHT = 40f;
 
     public static final float SHOOT_INTERVAL = 0.25f;
 
-    public static final float ENEMY_WIDTH = 60f;
-    public static final float ENEMY_HEIGHT = 70f;
+    public static final float ENEMY_WIDTH = 50f;
+    public static final float ENEMY_HEIGHT = 60f;
     public static final float ENEMY_SPEED = 140f;
 
     public static final float SPAWN_INTERVAL = 1.5f;
@@ -23,4 +23,7 @@ public class Constants {
 
     public static final float EXPLOSION_WIDTH = 80f;
     public static final float EXPLOSION_HEIGHT = 80f;
+
+    public static final int POINT_PER_ENEMY = 10 ;
+    public static final int HEALTH_DEDUCTION_PERCENTAGE = 25;
 }
