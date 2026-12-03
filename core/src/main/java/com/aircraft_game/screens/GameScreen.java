@@ -75,6 +75,7 @@ public class GameScreen implements Screen {
         }
 
         hud.render(game.batch, score, player.getHealth());
+
         if (gameOver) {
             gameOverLayout.setText(gameOverFont, "GAME OVER");
             gameOverFont.draw(
@@ -125,7 +126,7 @@ public class GameScreen implements Screen {
                 enemies.removeIndex(i);
                 player.setHealth(player.getHealth()-Constants.HEALTH_DEDUCTION_PERCENTAGE);
                 if(player.getHealth()== 0){    
-                    //GAme over screen call korbo ekahne
+                    gameOver=true;
                 }
             }
         }
