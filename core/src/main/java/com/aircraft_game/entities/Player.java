@@ -43,9 +43,9 @@ public class Player extends GameObject {
         float bulletY =y+height;
 
         Bullet bullet=new Bullet(bulletTexture, bulletX, bulletY, 10f, 20f, 500f);
-        bullets.add(bullet);
-
+        bullets.add(bullet);   
     }
+    
     public void setHealth(int health){
         this.health= health;
     }
