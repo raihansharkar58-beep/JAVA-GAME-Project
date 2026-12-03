@@ -5,6 +5,8 @@ import com.aircraft_game.Main;
 import com.aircraft_game.entities.Bullet;
 import com.aircraft_game.entities.Player;
 import com.aircraft_game.entities.Enemy;
+import com.aircraft_game.entities.Explosion;
+import com.aircraft_game.entities.GameObject;
 import com.aircraft_game.utils.Constants;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
@@ -19,6 +21,7 @@ public class GameScreen implements Screen {
     private Array<Bullet> bullets;
     public static float shootTimer = 0f;
     private Array<Enemy> enemies;
+    private Array<Explosion> explosions;
     public static float enemySpawnTimer=0f;
 
     public GameScreen(Main game) {
@@ -28,12 +31,12 @@ public class GameScreen implements Screen {
         this.player = new Player(game.assets.playerTexture,game.assets.bulletTexture, startX, startY,Constants.PLAYER_WIDTH,Constants.PLAYER_HEIGHT);
         this.bullets = new Array<Bullet>();
         this.enemies =new Array<Enemy>();
+        this.explosions = new Array<Explosion>();
         
     }
 
     @Override
     public void render(float delta) {
-        player.update(delta);
         update(delta);
         Gdx.gl.glClearColor(0.08f, 0.12f, 0.22f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
@@ -50,10 +53,15 @@ public class GameScreen implements Screen {
             enemy.render(game.batch);
         }
 
+        for (Explosion explosion : explosions) {
+            explosion.render(game.batch);
+        }
+
         game.batch.end();
     }
 
     public void update(float delta) {
+        player.update(delta);
 
         shootTimer += delta;
         if (shootTimer >= Constants.SHOOT_INTERVAL) {
@@ -82,6 +90,45 @@ public class GameScreen implements Screen {
 
             if(enemy.getY()+Constants.ENEMY_HEIGHT < 0){
                 enemies.removeIndex(i);
+            }
+        }
+
+        for (int i = enemies.size - 1; i >= 0; i--) {
+            Enemy enemy = enemies.get(i);
+
+            for (int j = bullets.size - 1; j >= 0; j--) {
+                Bullet bullet = bullets.get(j);
+
+                if (bullet.getBounds().overlaps(enemy.getBounds())) {
+                    createExplosion(enemy);
+                    enemies.removeIndex(i);
+                    bullets.removeIndex(j);
+                    break;
+                }
+            }
+        }
+
+        updateExplosions(delta);
+    }
+
+    private void createExplosion(GameObject target) {
+        float explosionX = target.getX() + target.getWidth() / 2f - Constants.EXPLOSION_WIDTH / 2f;
+        float explosionY = target.getY() + target.getHeight() / 2f - Constants.EXPLOSION_HEIGHT / 2f;
+        explosions.add(new Explosion(
+            game.assets.explosionTexture,
+            explosionX,
+            explosionY,
+            Constants.EXPLOSION_WIDTH,
+            Constants.EXPLOSION_HEIGHT
+        ));
+    }
+
+    private void updateExplosions(float delta) {
+        for (int i = explosions.size - 1; i >= 0; i--) {
+            Explosion explosion = explosions.get(i);
+            explosion.update(delta);
+            if (!explosion.isActive()) {
+                explosions.removeIndex(i);
             }
         }
     }
