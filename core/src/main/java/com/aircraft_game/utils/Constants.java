@@ -6,7 +6,7 @@ public class Constants {
 
     public static final float PLAYER_WIDTH = 70f;
     public static final float PLAYER_HEIGHT = 70f;
-    public static final float PLAYER_SPEED=320f;
+    public static final float PLAYER_SPEED=350f;
 
     public static final float PLAYER_BULLET_WIDTH = 22f;
     public static final float PLAYER_BULLET_HEIGHT = 40f;
@@ -23,4 +23,7 @@ public class Constants {
 
     public static final float EXPLOSION_WIDTH = 80f;
     public static final float EXPLOSION_HEIGHT = 80f;
+
+    public static final int POINT_PER_ENEMY = 10 ;
+    public static final int HEALTH_DEDUCTION_PERCENTAGE = 25;
 }
