@@ -14,7 +14,7 @@ public class HUD {
     public void render(SpriteBatch batch , int score,int health){
         font.setColor(Color.WHITE);
         font.getData().setScale(1.3f);
-        font.draw(batch, "SCORE : "+ score, Constants.SCREEN_WIDTH-130f, Constants.SCREEN_HEIGHT-20f);
-        font.draw(batch, "Health : "+ health +"%", 5f, Constants.SCREEN_HEIGHT-20f);
+        font.draw(batch, "SCORE : "+ score, Constants.SCREEN_WIDTH-130f, Constants.SCREEN_HEIGHT-8f);
+        font.draw(batch, "Health : "+ health +"%", 5f, Constants.SCREEN_HEIGHT-8f);
     }
 }

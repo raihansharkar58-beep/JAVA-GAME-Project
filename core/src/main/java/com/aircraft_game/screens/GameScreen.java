@@ -30,7 +30,6 @@ public class GameScreen implements Screen {
     private Array<Explosion> explosions;
     private int score;
     private HUD hud;
-    
     private final BitmapFont gameOverFont;
     private final GlyphLayout gameOverLayout;
     private boolean gameOver;
@@ -39,7 +38,7 @@ public class GameScreen implements Screen {
     public GameScreen(Main game) {
         this.game = game;
         float startX = (Constants.SCREEN_WIDTH - Constants.PLAYER_WIDTH) / 2f;
-        float startY = 40f;
+        float startY = 10f;
         this.player = new Player(game.assets.playerTexture,game.assets.bulletTexture, startX, startY,Constants.PLAYER_WIDTH,Constants.PLAYER_HEIGHT,100);
         this.bullets = new Array<Bullet>();
         this.shootTimer= 0f;
@@ -60,6 +59,8 @@ public class GameScreen implements Screen {
 
         game.batch.begin();
 
+        game.batch.draw(game.assets.backgroundTexture, 0f, 0f, Constants.SCREEN_WIDTH , Constants.SCREEN_HEIGHT);
+
         player.render(game.batch);
 
         for (Bullet bullet : bullets) {
@@ -73,6 +74,8 @@ public class GameScreen implements Screen {
         for (Explosion explosion : explosions) {
             explosion.render(game.batch);
         }
+
+        game.batch.draw(game.assets.scoreBackgroundTexture, 0f, Constants.SCREEN_HEIGHT-Constants.SCORE_SPACE, Constants.SCREEN_WIDTH , Constants.SCORE_SPACE);
 
         hud.render(game.batch, score, player.getHealth());
 
@@ -107,7 +110,7 @@ public class GameScreen implements Screen {
             Bullet bullet = bullets.get(i);
             bullet.update(delta);
 
-            if(bullet.getY()> Constants.SCREEN_HEIGHT){
+            if (bullet.getY() >Constants.SCREEN_HEIGHT-Constants.SCORE_SPACE) {
                 bullets.removeIndex(i);
             }
         }
@@ -138,7 +141,7 @@ public class GameScreen implements Screen {
                 Bullet bullet = bullets.get(j);
 
                 if (bullet.getBounds().overlaps(enemy.getBounds())) {
-                    if(enemy.getY() < Constants.SCREEN_HEIGHT-Constants.EXPLOSION_HEIGHT/2.5f){
+                    if(enemy.getY() + enemy.getHeight() <= Constants.SCREEN_HEIGHT - Constants.SCORE_SPACE){
                         createExplosion(enemy);
                         score+=Constants.POINT_PER_ENEMY;
                         enemies.removeIndex(i);
@@ -169,6 +172,12 @@ public class GameScreen implements Screen {
     private void createExplosion(GameObject target) {
         float explosionX = target.getX() + target.getWidth() / 2f - Constants.EXPLOSION_WIDTH / 2f;
         float explosionY = target.getY() + target.getHeight() / 2f - Constants.EXPLOSION_HEIGHT / 2f;
+
+        float maxExplosionY = Constants.SCREEN_HEIGHT-Constants.SCORE_SPACE-Constants.EXPLOSION_HEIGHT;
+        if (explosionY > maxExplosionY) {
+            explosionY = maxExplosionY;
+        }
+
         explosions.add(new Explosion(
             game.assets.explosionTexture,
             explosionX,
@@ -190,7 +199,7 @@ public class GameScreen implements Screen {
 
     public void spawnEnemy(){
         float randX=MathUtils.random(0,Constants.SCREEN_WIDTH-Constants.ENEMY_WIDTH);
-        float randY=Constants.SCREEN_HEIGHT;
+        float randY = Constants.SCREEN_HEIGHT - Constants.SCORE_SPACE;
 
         Enemy enemy= new Enemy(game.assets.enemyTexture, randX, randY, Constants.ENEMY_WIDTH, Constants.ENEMY_HEIGHT,Constants.ENEMY_SPEED);
         enemies.add(enemy);
