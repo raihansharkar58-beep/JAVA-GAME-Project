@@ -10,6 +10,8 @@ public class Assets {
     public Texture enemyTexture;
     public Texture explosionTexture;
     public BitmapFont font;
+    public Texture backgroundTexture;
+    public Texture scoreBackgroundTexture;
 
     public void load() {
         playerTexture = new Texture(Gdx.files.internal("player.png"));
@@ -17,6 +19,8 @@ public class Assets {
         enemyTexture = new Texture(Gdx.files.internal("enemy.png"));
         explosionTexture = new Texture(Gdx.files.internal("blast.png"));
         font = new BitmapFont();
+        backgroundTexture = new Texture(Gdx.files.internal("background.jpeg"));
+        scoreBackgroundTexture = new Texture(Gdx.files.internal("score_background.jpg"));
     }
 
     public void dispose() {
@@ -25,5 +29,6 @@ public class Assets {
         enemyTexture.dispose();
         explosionTexture.dispose();
         font.dispose();
+        backgroundTexture.dispose();
     }
 }

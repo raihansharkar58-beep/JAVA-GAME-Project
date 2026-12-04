@@ -26,4 +26,6 @@ public class Constants {
 
     public static final int POINT_PER_ENEMY = 10 ;
     public static final int HEALTH_DEDUCTION_PERCENTAGE = 25;
+
+    public static final float SCORE_SPACE = 30f;
 }
