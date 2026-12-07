@@ -11,10 +11,10 @@ public class HUD {
         this.font = font;
     }
 
-    public void render(SpriteBatch batch , int score,int health){
+    public void render(SpriteBatch batch , int score, int life){
         font.setColor(Color.WHITE);
         font.getData().setScale(0.7f);
-        font.draw(batch, "SCORE : "+ score, Constants.SCREEN_WIDTH-150f, Constants.SCREEN_HEIGHT-10f);
-        font.draw(batch, "Health : "+ health +"%", 5f, Constants.SCREEN_HEIGHT-10f);
+        font.draw(batch, "SCORE : "+ score, Constants.SCREEN_WIDTH-150f, Constants.SCREEN_HEIGHT-11f);
+        font.draw(batch, "Life : "+life , 5f, Constants.SCREEN_HEIGHT-10f);
     }
 }

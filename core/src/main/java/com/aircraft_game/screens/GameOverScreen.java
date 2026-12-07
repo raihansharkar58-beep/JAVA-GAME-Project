@@ -8,19 +8,16 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 
 public class GameOverScreen implements Screen {
     private final Main game;
     private final int finalScore;
     private final BitmapFont gameOverFont;
-    private final GlyphLayout gameOverLayout;
 
     public GameOverScreen(Main game, int finalScore) {
         this.game = game;
         this.finalScore = finalScore;
         this.gameOverFont = new BitmapFont();
-        this.gameOverLayout = new GlyphLayout();
     }
 
     @Override

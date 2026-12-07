@@ -75,8 +75,8 @@ public class GameScreen implements Screen {
         }
 
         game.batch.draw(game.assets.scoreBackgroudTexture, 0f, Constants.SCREEN_HEIGHT-Constants.SCORE_SPACE, Constants.SCREEN_WIDTH , Constants.SCORE_SPACE);
-
-        hud.render(game.batch, score, player.getHealth());
+        game.batch.draw(game.assets.heartTexture, 110f,Constants.SCREEN_HEIGHT-25,Constants.LIFE_WIDTH,Constants.LIFE_HEIGHT);
+        hud.render(game.batch, score, player.getLife());
 
 
         game.batch.end();
@@ -120,8 +120,8 @@ public class GameScreen implements Screen {
 
             if(enemy.getY()+Constants.ENEMY_HEIGHT < 0){
                 enemies.removeIndex(i);
-                player.setHealth(player.getHealth()-Constants.HEALTH_DEDUCTION_PERCENTAGE);
-                if(player.getHealth()== 0){    
+                player.setLife(player.getLife()-Constants.LIFE_DEDUCTION);
+                if(player.getLife()== 0){    
                     gameOver=true;
                 }
             }

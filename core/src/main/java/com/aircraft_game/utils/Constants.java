@@ -25,7 +25,7 @@ public class Constants {
     public static final float EXPLOSION_HEIGHT = 80f;
 
     public static final int POINT_PER_ENEMY = 10 ;
-    public static final int HEALTH_DEDUCTION_PERCENTAGE = 25;
+    public static final int LIFE_DEDUCTION = 1;
 
     public static final float SCORE_SPACE = 30f;
 
@@ -34,6 +34,9 @@ public class Constants {
 
     public static final float GAME_OVER_LOGO_HIEGHT = 300f;
     public static final float GAME_OVER_LOGO_WIDTH = 380f;
+
+    public static final float LIFE_WIDTH = 25f;
+    public static final float LIFE_HEIGHT= 20f;
     
     
 }
