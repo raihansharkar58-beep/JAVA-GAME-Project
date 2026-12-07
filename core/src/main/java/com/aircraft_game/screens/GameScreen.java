@@ -31,6 +31,8 @@ public class GameScreen implements Screen {
     private HUD hud;
    
     private boolean gameOver;
+
+    private float extraEnemySpeed=0f;
     
 
     public GameScreen(Main game) {
@@ -89,7 +91,6 @@ public class GameScreen implements Screen {
             }
             return;
         }
-
         player.update(delta);
 
         shootTimer += delta;
@@ -136,6 +137,9 @@ public class GameScreen implements Screen {
                     if(enemy.getY() + enemy.getHeight() <= Constants.SCREEN_HEIGHT - Constants.SCORE_SPACE){
                         createExplosion(enemy);
                         score+=Constants.POINT_PER_ENEMY;
+
+                        extraEnemySpeed=Math.min(200f,(score/10)*3f);
+                        
                         enemies.removeIndex(i);
                         bullets.removeIndex(j);
                         break;
@@ -193,7 +197,7 @@ public class GameScreen implements Screen {
         float randX=MathUtils.random(0,Constants.SCREEN_WIDTH-Constants.ENEMY_WIDTH);
         float randY = Constants.SCREEN_HEIGHT - Constants.SCORE_SPACE;
 
-        Enemy enemy= new Enemy(game.assets.enemyTexture, randX, randY, Constants.ENEMY_WIDTH, Constants.ENEMY_HEIGHT,Constants.ENEMY_SPEED);
+        Enemy enemy= new Enemy(game.assets.enemyTexture, randX, randY, Constants.ENEMY_WIDTH, Constants.ENEMY_HEIGHT,Constants.ENEMY_SPEED+extraEnemySpeed);
         enemies.add(enemy);
     }
 
