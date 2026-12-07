@@ -14,7 +14,8 @@ public class Assets {
     public BitmapFont font;
     public BitmapFont gameOverFont;
     public Texture backgroundTexture;
-    public Texture scoreBackgroundTexture;
+    public Texture scoreBackgroudTexture;
+    public Texture gameOverTexture;
 
     public Texture menuScreenTexture;
 
@@ -31,14 +32,17 @@ public class Assets {
         font = generator.generateFont(mainParam);
 
         FreeTypeFontParameter gameOverParam = new FreeTypeFontParameter();
-        gameOverParam.size = 40;
+        gameOverParam.size = 18;
         gameOverFont = generator.generateFont(gameOverParam);
         generator.dispose();
 
         backgroundTexture = new Texture(Gdx.files.internal("background.jpeg"));
-        scoreBackgroundTexture = new Texture(Gdx.files.internal("score_background.jpg"));
+        scoreBackgroudTexture =new Texture(Gdx.files.internal("score_background.jpg"));
+        gameOverTexture = new Texture(Gdx.files.internal("game_over.png"));
 
         menuScreenTexture = new Texture(Gdx.files.internal("menu_screen.png"));
+
+
     }
 
     public void dispose() {
@@ -49,7 +53,7 @@ public class Assets {
         font.dispose();
         gameOverFont.dispose();
         backgroundTexture.dispose();
-        scoreBackgroundTexture.dispose();
+        gameOverTexture.dispose();
         menuScreenTexture.dispose();
     }
 }
