@@ -16,6 +16,8 @@ public class Assets {
     public Texture backgroundTexture;
     public Texture scoreBackgroudTexture;
     public Texture gameOverTexture;
+    public Texture menuBackgroundTexture;
+    public Texture heartTexture;
 
     public Texture menuScreenTexture;
 
@@ -24,6 +26,8 @@ public class Assets {
         bulletTexture = new Texture(Gdx.files.internal("player_bullet.png"));
         enemyTexture = new Texture(Gdx.files.internal("enemy.png"));
         explosionTexture = new Texture(Gdx.files.internal("blast.png"));
+        menuBackgroundTexture = new Texture(Gdx.files.internal("menu_background.jpeg"));
+        heartTexture = new Texture(Gdx.files.internal("heart.png"));
 
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("font/PressStart2P-Regular.ttf"));
 
@@ -55,5 +59,8 @@ public class Assets {
         backgroundTexture.dispose();
         gameOverTexture.dispose();
         menuScreenTexture.dispose();
+        scoreBackgroudTexture.dispose();
+        menuBackgroundTexture.dispose();
+        heartTexture.dispose();
     }
 }
