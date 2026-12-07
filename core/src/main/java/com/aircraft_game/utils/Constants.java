@@ -31,6 +31,9 @@ public class Constants {
 
     public static final float GAME_LOGO_HIEGHT = 300f;
     public static final float GAME_LOGO_WIDTH = 380f;
+
+    public static final float GAME_OVER_LOGO_HIEGHT = 300f;
+    public static final float GAME_OVER_LOGO_WIDTH = 380f;
     
     
 }

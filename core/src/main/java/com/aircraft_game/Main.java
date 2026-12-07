@@ -2,6 +2,7 @@ package com.aircraft_game;
 
 import com.aircraft_game.utils.Assets;
 import com.aircraft_game.screens.MenuScreen;
+import com.aircraft_game.screens.GameOverScreen;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 

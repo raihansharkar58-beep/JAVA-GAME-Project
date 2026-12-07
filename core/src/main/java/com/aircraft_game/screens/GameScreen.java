@@ -72,7 +72,7 @@ public class GameScreen implements Screen {
             explosion.render(game.batch);
         }
 
-        game.batch.draw(game.assets.scoreBackgroundTexture, 0f, Constants.SCREEN_HEIGHT-Constants.SCORE_SPACE, Constants.SCREEN_WIDTH , Constants.SCORE_SPACE);
+        game.batch.draw(game.assets.scoreBackgroudTexture, 0f, Constants.SCREEN_HEIGHT-Constants.SCORE_SPACE, Constants.SCREEN_WIDTH , Constants.SCORE_SPACE);
 
         hud.render(game.batch, score, player.getHealth());
 

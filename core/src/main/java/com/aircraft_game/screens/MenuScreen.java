@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.aircraft_game.Main;
 import com.aircraft_game.utils.Constants;
+import com.aircraft_game.utils.Assets;;
 
 public class MenuScreen implements Screen {
     private Main game;
@@ -24,11 +25,11 @@ public class MenuScreen implements Screen {
         game.batch.begin();
         game.batch.draw(game.assets.menuScreenTexture,Constants.SCREEN_WIDTH/5f, Constants.SCREEN_HEIGHT/2.5f,Constants.GAME_LOGO_WIDTH,Constants.GAME_LOGO_HIEGHT);
         
-        game.assets.font.setColor(Color.valueOf("D8E2DC"));
-        game.assets.font.draw(game.batch, "START    : Press ENTER", 135f, 225f);
-        game.assets.font.draw(game.batch, "CONTROLS : Arrow Keys", 135f, 175f);
-        game.assets.font.setColor(Color.valueOf("FF6B6B"));
-        game.assets.font.draw(game.batch, "QUIT     : Press ESC", 135f, 125f);
+        game.assets.gameOverFont.setColor(Color.valueOf("D8E2DC"));
+        game.assets.gameOverFont.draw(game.batch, "START    : Press ENTER", 135f, 225f);
+        game.assets.gameOverFont.draw(game.batch, "CONTROLS : Arrow Keys", 135f, 175f);
+        game.assets.gameOverFont.setColor(Color.valueOf("FF6B6B"));
+        game.assets.gameOverFont.draw(game.batch, "QUIT     : Press ESC", 135f, 125f);
 
         game.batch.end();
 
