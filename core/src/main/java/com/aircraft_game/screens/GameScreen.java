@@ -9,15 +9,14 @@ import com.aircraft_game.entities.Explosion;
 import com.aircraft_game.entities.GameObject;
 import com.aircraft_game.utils.Constants;
 import com.aircraft_game.utils.HUD;
-import com.badlogic.gdx.Gdx;
+
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.GL20;
+
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+
 
 public class GameScreen implements Screen {
 
@@ -30,8 +29,7 @@ public class GameScreen implements Screen {
     private Array<Explosion> explosions;
     private int score;
     private HUD hud;
-    private final BitmapFont gameOverFont;
-    private final GlyphLayout gameOverLayout;
+   
     private boolean gameOver;
     
 
@@ -46,16 +44,15 @@ public class GameScreen implements Screen {
         this.enemySpawnTimer=0f;
         this.explosions = new Array<Explosion>();
         this.hud = new HUD(game.assets.font);
-        this.gameOverFont = new BitmapFont();
-        this.gameOverLayout = new GlyphLayout();
+       
         
     }
 
     @Override
     public void render(float delta) {
         update(delta);
-        Gdx.gl.glClearColor(0.08f, 0.12f, 0.22f, 1f);
-        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        if(game.getScreen()!=this)return;
+    
 
         game.batch.begin();
 
@@ -79,15 +76,6 @@ public class GameScreen implements Screen {
 
         hud.render(game.batch, score, player.getHealth());
 
-        if (gameOver) {
-            gameOverLayout.setText(gameOverFont, "GAME OVER");
-            gameOverFont.draw(
-                game.batch,
-                gameOverLayout,
-                (Constants.SCREEN_WIDTH - gameOverLayout.width) / 2f,
-                (Constants.SCREEN_HEIGHT + gameOverLayout.height) / 2f
-            );
-        }
 
         game.batch.end();
     }
@@ -95,6 +83,10 @@ public class GameScreen implements Screen {
     public void update(float delta) {
         if (gameOver) {
             updateExplosions(delta);
+            if(explosions.size==0){
+                game.setScreen(new GameOverScreen(game,score));
+                dispose();
+            }
             return;
         }
 
@@ -227,6 +219,6 @@ public class GameScreen implements Screen {
 
     @Override
     public void dispose() {
-        gameOverFont.dispose();
+        // gameOverFont.dispose();
     }
 }
