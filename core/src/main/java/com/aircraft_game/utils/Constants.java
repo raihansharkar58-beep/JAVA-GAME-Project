@@ -28,4 +28,9 @@ public class Constants {
     public static final int HEALTH_DEDUCTION_PERCENTAGE = 25;
 
     public static final float SCORE_SPACE = 30f;
+
+    public static final float GAME_LOGO_HIEGHT = 300f;
+    public static final float GAME_LOGO_WIDTH = 380f;
+    
+    
 }
