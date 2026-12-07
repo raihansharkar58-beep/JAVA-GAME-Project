@@ -26,15 +26,15 @@ public class MenuScreen implements Screen {
         game.batch.draw(game.assets.menuScreenTexture,Constants.SCREEN_WIDTH/5f, Constants.SCREEN_HEIGHT/2.5f,Constants.GAME_LOGO_WIDTH,Constants.GAME_LOGO_HIEGHT);
         
         game.assets.gameOverFont.setColor(Color.valueOf("FFD700"));
-game.assets.gameOverFont.draw(game.batch, "START", 135f, 225f);
-game.assets.gameOverFont.draw(game.batch, "CONTROLS", 135f, 175f);
-game.assets.gameOverFont.setColor(Color.WHITE);
-game.assets.gameOverFont.draw(game.batch, "         : Press ENTER", 135f, 225f);
-game.assets.gameOverFont.draw(game.batch, "         : Arrow Keys", 135f, 175f);
-game.assets.gameOverFont.setColor(Color.valueOf("FF6B6B"));
-game.assets.gameOverFont.draw(game.batch, "QUIT", 135f, 125f);
-game.assets.gameOverFont.setColor(Color.WHITE);
-game.assets.gameOverFont.draw(game.batch, "         : Press ESC", 135f, 125f);
+        game.assets.gameOverFont.draw(game.batch, "START", 135f, 225f);
+        game.assets.gameOverFont.draw(game.batch, "CONTROLS", 135f, 175f);
+        game.assets.gameOverFont.setColor(Color.WHITE);
+        game.assets.gameOverFont.draw(game.batch, "         : Press ENTER", 135f, 225f);
+        game.assets.gameOverFont.draw(game.batch, "         : Arrow Keys", 135f, 175f);
+        game.assets.gameOverFont.setColor(Color.valueOf("FF6B6B"));
+        game.assets.gameOverFont.draw(game.batch, "QUIT", 135f, 125f);
+        game.assets.gameOverFont.setColor(Color.WHITE);
+        game.assets.gameOverFont.draw(game.batch, "         : Press ESC", 135f, 125f);
 
         game.batch.end();
 
