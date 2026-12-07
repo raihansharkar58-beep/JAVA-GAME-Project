@@ -1,7 +1,7 @@
 package com.aircraft_game;
 
 import com.aircraft_game.utils.Assets;
-import com.aircraft_game.screens.GameScreen;
+import com.aircraft_game.screens.MenuScreen;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
@@ -14,7 +14,7 @@ public class Main extends Game {
          batch = new SpriteBatch();
          assets =new Assets();
          assets.load();
-        setScreen(new GameScreen(this));
+        setScreen(new MenuScreen(this));
        
     }
 
