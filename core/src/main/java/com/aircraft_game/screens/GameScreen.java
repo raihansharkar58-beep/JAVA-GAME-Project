@@ -11,8 +11,7 @@ import com.aircraft_game.utils.Constants;
 import com.aircraft_game.utils.HUD;
 
 import com.badlogic.gdx.Screen;
-
-
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
@@ -121,6 +120,7 @@ public class GameScreen implements Screen {
             if(enemy.getY()+Constants.ENEMY_HEIGHT < 0){
                 enemies.removeIndex(i);
                 player.setLife(player.getLife()-Constants.LIFE_DEDUCTION);
+                game.assets.lifeSound.play();
                 if(player.getLife()== 0){    
                     gameOver=true;
                 }
@@ -135,7 +135,8 @@ public class GameScreen implements Screen {
 
                 if (bullet.getBounds().overlaps(enemy.getBounds())) {
                     if(enemy.getY() + enemy.getHeight() <= Constants.SCREEN_HEIGHT - Constants.SCORE_SPACE){
-                        createExplosion(enemy);
+                        createExplosion(enemy,game.assets.explosionTexture);
+                        game.assets.explosionSound.play(0.8f);
                         score+=Constants.POINT_PER_ENEMY;
 
                         extraEnemySpeed=Math.min(200f,(score/10)*3f);
@@ -152,7 +153,8 @@ public class GameScreen implements Screen {
             Enemy enemy = enemies.get(i);
 
             if (enemy.getBounds().overlaps(player.getBounds())) {
-                createExplosion(player);
+                createExplosion(player,game.assets.gameOverExplosionTexture);
+                game.assets.deathSound.play();
                 player.setActive(false);
                 enemies.removeIndex(i);
                 gameOver = true;
@@ -165,7 +167,7 @@ public class GameScreen implements Screen {
 
     }
 
-    private void createExplosion(GameObject target) {
+    private void createExplosion(GameObject target, Texture texture) {
         float explosionX = target.getX() + target.getWidth() / 2f - Constants.EXPLOSION_WIDTH / 2f;
         float explosionY = target.getY() + target.getHeight() / 2f - Constants.EXPLOSION_HEIGHT / 2f;
 
@@ -175,7 +177,7 @@ public class GameScreen implements Screen {
         }
 
         explosions.add(new Explosion(
-            game.assets.explosionTexture,
+            texture,
             explosionX,
             explosionY,
             Constants.EXPLOSION_WIDTH,
@@ -197,8 +199,13 @@ public class GameScreen implements Screen {
         float randX=MathUtils.random(0,Constants.SCREEN_WIDTH-Constants.ENEMY_WIDTH);
         float randY = Constants.SCREEN_HEIGHT - Constants.SCORE_SPACE;
 
-        Enemy enemy= new Enemy(game.assets.enemyTexture, randX, randY, Constants.ENEMY_WIDTH, Constants.ENEMY_HEIGHT,Constants.ENEMY_SPEED+extraEnemySpeed);
-        enemies.add(enemy);
+        Enemy enemy;
+        if(MathUtils.randomBoolean()){
+            enemy= new Enemy(game.assets.enemyTexture, randX, randY, Constants.ENEMY_WIDTH, Constants.ENEMY_HEIGHT,Constants.ENEMY_SPEED+extraEnemySpeed);
+        }else{
+            enemy= new Enemy(game.assets.enemy2Texture, randX, randY, Constants.ENEMY_WIDTH, Constants.ENEMY_HEIGHT,Constants.ENEMY_SPEED+extraEnemySpeed);
+        }
+         enemies.add(enemy);
     }
 
     @Override
@@ -207,22 +214,31 @@ public class GameScreen implements Screen {
 
     @Override
     public void show() {
+        if (!game.assets.bgMusic.isPlaying()) {
+            game.assets.bgMusic.play();
+        }
     }
 
     @Override
     public void pause() {
+        if (game.assets.bgMusic.isPlaying()) {
+            game.assets.bgMusic.pause();
+        }
     }
 
     @Override
     public void resume() {
+        if (!game.assets.bgMusic.isPlaying()) {
+            game.assets.bgMusic.play();
+        }
     }
 
     @Override
     public void hide() {
+        game.assets.bgMusic.stop();
     }
 
     @Override
     public void dispose() {
-        // gameOverFont.dispose();
     }
 }
