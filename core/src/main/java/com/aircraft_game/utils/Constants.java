@@ -8,8 +8,9 @@ public class Constants {
     public static final float PLAYER_HEIGHT = 70f;
     public static final float PLAYER_SPEED=350f;
 
-    public static final float PLAYER_BULLET_WIDTH = 22f;
-    public static final float PLAYER_BULLET_HEIGHT = 40f;
+    public static final float PLAYER_BULLET_WIDTH = 10f;
+    public static final float PLAYER_BULLET_HEIGHT = 20f;
+    public static final float PLAYER_BULLET_SPEED=500f;
 
     public static final float SHOOT_INTERVAL = 0.25f;
 
