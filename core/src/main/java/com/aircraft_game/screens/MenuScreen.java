@@ -42,11 +42,13 @@ public class MenuScreen implements Screen {
 
     public void Input(){
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+            game.assets.keySound.play();
             game.setScreen(new GameScreen(game));
             dispose();
             return;
         }
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+            game.assets.keySound.play();
             game.dispose();
             return;
         }
@@ -58,18 +60,28 @@ public class MenuScreen implements Screen {
 
     @Override
     public void show() {
+        if (!game.assets.gameOverMusic.isPlaying()) {
+            game.assets.gameOverMusic.play();
+        }
     }
 
     @Override
     public void pause() {
+        if (game.assets.gameOverMusic.isPlaying()) {
+            game.assets.gameOverMusic.pause();
+        }
     }
 
     @Override
     public void resume() {
+        if (!game.assets.gameOverMusic.isPlaying()) {
+            game.assets.gameOverMusic.play();
+        }
     }
 
     @Override
     public void hide() {
+        game.assets.gameOverMusic.stop();
     }
 
     @Override
