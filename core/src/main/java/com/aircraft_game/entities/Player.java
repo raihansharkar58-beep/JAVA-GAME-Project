@@ -38,10 +38,10 @@ public class Player extends GameObject {
     }
 
     public void shoot(Array<Bullet> bullets){
-        float bulletX =x+width/2f -5f;
+        float bulletX =x+width/2f -Constants.PLAYER_BULLET_WIDTH/2f;
         float bulletY =y+height;
 
-        Bullet bullet=new Bullet(bulletTexture, bulletX, bulletY, 10f, 20f, 500f);
+        Bullet bullet=new Bullet(bulletTexture, bulletX, bulletY, Constants.PLAYER_BULLET_WIDTH,Constants.PLAYER_BULLET_HEIGHT, Constants.PLAYER_BULLET_SPEED);
         bullets.add(bullet);   
     }
     
